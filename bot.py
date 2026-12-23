@@ -16,6 +16,7 @@ class GradesBot(discord.Client):
 
 bot = GradesBot()
 
+#bot responds to some events
 @bot.event
 async def on_ready():
     print(f"Conectat ca {bot.user}")
@@ -23,7 +24,7 @@ async def on_ready():
 async def on_message_edit(before:discord.Message,after:discord.Message):
     await after.channel.send(f"{after.author.display_name} a editat un mesaj 👀")
 
-
+#bot responds to some commands
 @bot.tree.command(name="ping", description="Verifică dacă botul e online")
 async def ping(interaction: discord.Interaction):
     await interaction.response.send_message("pong 🏓")
